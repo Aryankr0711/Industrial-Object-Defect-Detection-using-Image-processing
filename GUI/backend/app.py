@@ -3,7 +3,7 @@ Flask Backend for Industrial Defect Detection System
 Handles image upload, processing, and classification
 """
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 import os
@@ -17,7 +17,7 @@ from final import detector
 # CONFIGURATION
 # ═══════════════════════════════════════════════════════════════════════════════
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='../frontend/build', static_url_path='/')
 CORS(app)
 
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "uploads")
@@ -171,6 +171,20 @@ def get_info():
             "version": "1.0.0",
         }
     )
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# REACT FRONTEND SERVING
+# ═══════════════════════════════════════════════════════════════════════════════
+
+@app.route('/', defaults={'path': ''})
+@app.route('/<path:path>')
+def serve(path):
+    """Serve React frontend static files."""
+    if path != "" and os.path.exists(os.path.join(app.static_folder, path)):
+        return send_from_directory(app.static_folder, path)
+    else:
+        return send_from_directory(app.static_folder, 'index.html')
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

@@ -83,8 +83,9 @@ function TestTab() {
     formData.append('image', image);
 
     try {
+      const API_BASE = process.env.REACT_APP_API_URL || '';
       const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/classify`,
+        `${API_BASE}/api/classify`,
         formData,
         {
           headers: {
