@@ -202,9 +202,9 @@ def internal_error(error):
 
 
 if __name__ == "__main__":
-    print("╔════════════════════════════════════════════════════════════╗")
-    print("║  Industrial Defect Detection Backend - Flask Server       ║")
-    print("╚════════════════════════════════════════════════════════════╝")
+    print("=" * 62)
+    print("  Industrial Defect Detection Backend - Flask Server")
+    print("=" * 62)
     print("\nStarting server on http://localhost:5000")
     print("CORS enabled for frontend communication")
     print("\nAvailable endpoints:")

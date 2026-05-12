@@ -18,7 +18,7 @@ function App() {
 
   const fetchSampleImages = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/sample-images');
+      const response = await axios.get(`${process.env.REACT_APP_API_URL}/api/sample-images`);
       setSampleImages(response.data);
     } catch (error) {
       console.error('Error fetching sample images:', error);

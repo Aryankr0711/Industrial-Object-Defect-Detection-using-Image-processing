@@ -84,7 +84,7 @@ function TestTab() {
 
     try {
       const response = await axios.post(
-        'http://localhost:5000/api/classify',
+        `${process.env.REACT_APP_API_URL}/api/classify`,
         formData,
         {
           headers: {
